@@ -40,6 +40,6 @@ variable "enviroment" {
 
 variable "VM-model" {
   type = string
-  default = "Standard_D2s_v6"
+  default = "Standard_D2as_v6"
   
 }
