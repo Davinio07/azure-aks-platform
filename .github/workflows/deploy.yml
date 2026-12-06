@@ -58,4 +58,4 @@ jobs:
           cluster-name: ${{ vars.AKS_CLUSTER_NAME }}
 
       - name: Deploy Manifest
-        run: kubectl apply -f k8s/app.yaml
+        run: kubectl apply -f k8s/nginx.yaml
