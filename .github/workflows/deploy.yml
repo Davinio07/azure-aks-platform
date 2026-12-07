@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
 
 env:
-  # Credentials
+  # Credentials / secrets
   ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
   ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
   ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
   ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
 
-#jobs
+#Terraform job
 jobs:
   terraform:
     name: Provision AKS Cluster
@@ -36,7 +36,7 @@ jobs:
 
       - name: Terraform Apply
         run: terraform apply -auto-approve
-
+  # k8s job
   deploy-k8s:
     name: Deploy to Kubernetes
     needs: terraform # Waits until AKS is ready
